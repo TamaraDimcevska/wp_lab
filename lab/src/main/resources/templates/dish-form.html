@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Dish Form</title>
+</head>
+<body>
+
+<h1 th:text="${dish != null} ? 'Edit Dish' : 'Add New Dish'"></h1>
+
+<form th:action="${dish != null} ?
+        @{/dishes/edit/{id}(id=${dish.id})} :
+        @{/dishes/add}"
+      method="POST">
+
+  <label>Dish ID:</label>
+  <input type="text" name="dishId"
+         th:value="${dish != null} ? ${dish.dishId} : ''" required><br><br>
+
+  <label>Name:</label>
+  <input type="text" name="name"
+         th:value="${dish != null} ? ${dish.name} : ''" required><br><br>
+
+  <label>Cuisine:</label>
+  <input type="text" name="cuisine"
+         th:value="${dish != null} ? ${dish.cuisine} : ''" required><br><br>
+
+  <label>Preparation Time:</label>
+  <input type="number" name="preparationTime"
+         th:value="${dish != null} ? ${dish.preparationTime} : ''" required><br><br>
+
+  <button type="submit"
+          th:text="${dish != null} ? 'Update Dish' : 'Add Dish'">
+  </button>
+</form>
+
+</body>
+</html>

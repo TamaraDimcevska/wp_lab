@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Add Dish</title>
+</head>
+<body>
+
+<h1>Add New Dish</h1>
+
+<form action="/dishes/add" method="POST">
+
+  <label>Dish ID:</label>
+  <input type="text" name="dishId" required><br><br>
+
+  <label>Name:</label>
+  <input type="text" name="name" required><br><br>
+
+  <label>Cuisine:</label>
+  <input type="text" name="cuisine" required><br><br>
+
+  <label>Preparation Time:</label>
+  <input type="number" name="preparationTime" required><br><br>
+
+  <button type="submit">Save Dish</button>
+</form>
+
+</body>
+</html>
